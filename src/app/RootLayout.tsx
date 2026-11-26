@@ -1,9 +1,14 @@
 import { Suspense } from "react";
 import { Link, NavLink, Outlet, useNavigation } from "react-router";
+import { useAuthStore, UserMenu } from "@/features/auth";
+import { ThemeToggle } from "@/features/theme";
 import { Spinner } from "@/shared/ui/Spinner";
 
 export function RootLayout() {
   const navigation = useNavigation();
+  const user = useAuthStore((state) => state.user);
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    isActive ? "font-semibold underline" : "text-muted-foreground";
 
   return (
     <>
@@ -16,14 +21,20 @@ export function RootLayout() {
         <Link to="/" className="text-xl font-bold">
           Médiathèque
         </Link>
-        <nav>
-          <NavLink
-            to="/catalogue"
-            className={({ isActive }) => (isActive ? "font-semibold underline" : "text-muted-foreground")}
-          >
+        <nav className="flex items-center gap-4">
+          <NavLink to="/catalogue" className={linkClass}>
             Catalogue
           </NavLink>
+          {user && (
+            <NavLink to="/emprunts" className={linkClass}>
+              Mes emprunts
+            </NavLink>
+          )}
         </nav>
+        <div className="ml-auto flex items-center gap-4">
+          <ThemeToggle />
+          <UserMenu />
+        </div>
       </header>
       <main>
         <Suspense fallback={<Spinner />}>

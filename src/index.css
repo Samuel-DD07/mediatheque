@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+/* Les classes dark: suivent la classe .dark posée sur <html> par ThemeToggle. */
+@custom-variant dark (&:is(.dark *));
+
+/* Provisoire, avant les variables de thème de shadcn (étape 13). */
+html.dark {
+  color-scheme: dark;
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
