@@ -5,3 +5,4 @@ export { GenreBadge } from "./components/GenreBadge";
 export { BookPage } from "./routes/BookPage";
 export { CatalogPage } from "./routes/CatalogPage";
 export { bookLoader } from "./routes/book-loader";
+export { useReturnBook } from "./api/mutations";

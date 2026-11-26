@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Link, NavLink, Outlet, useNavigation } from "react-router";
 import { useAuthStore, UserMenu } from "@/features/auth";
+import { LoanCount } from "@/features/loans";
 import { ThemeToggle } from "@/features/theme";
 import { Spinner } from "@/shared/ui/Spinner";
 
@@ -26,9 +27,12 @@ export function RootLayout() {
             Catalogue
           </NavLink>
           {user && (
-            <NavLink to="/emprunts" className={linkClass}>
-              Mes emprunts
-            </NavLink>
+            <span className="flex items-center gap-1.5">
+              <NavLink to="/emprunts" className={linkClass}>
+                Mes emprunts
+              </NavLink>
+              <LoanCount userId={user.id} />
+            </span>
           )}
         </nav>
         <div className="ml-auto flex items-center gap-4">

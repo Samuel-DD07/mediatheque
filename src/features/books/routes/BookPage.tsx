@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useLocation, useParams } from "react-router";
 import { bookQueries } from "../api/queries";
 import { catalogBackHref } from "../catalog-link";
-import { Availability } from "../components/Availability";
+import { BorrowPanel } from "../components/BorrowPanel";
 import { GenreBadge } from "../components/GenreBadge";
 
 export function BookPage() {
@@ -21,7 +21,7 @@ export function BookPage() {
       <p>
         {book.author}, {book.year}
       </p>
-      <Availability book={book} />
+      <BorrowPanel book={book} />
     </article>
   );
 }

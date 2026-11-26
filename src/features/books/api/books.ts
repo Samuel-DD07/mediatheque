@@ -2,6 +2,7 @@ import { z } from "zod";
 import { BookSchema, type Book } from "./schemas";
 import type { CatalogSearch } from "../search";
 import { http } from "@/shared/api/http";
+import { addDays, toIsoDate } from "@/shared/lib/format";
 
 const PAGE_SIZE = import.meta.env.VITE_PAGE_SIZE;
 
@@ -25,4 +26,25 @@ export function fetchBooks({ q, genre, sort, page }: CatalogSearch): Promise<Boo
 
 export function fetchBook(id: string): Promise<Book> {
   return http(`/books/${encodeURIComponent(id)}`, BookSchema);
+}
+
+/** Emprunt pour 21 jours. 409 already_borrowed ou loan_limit si le serveur refuse. */
+export function borrowBook(id: string, userId: string): Promise<Book> {
+  return http(`/books/${encodeURIComponent(id)}`, BookSchema, {
+    method: "PATCH",
+    body: JSON.stringify({ borrowedBy: userId, dueDate: toIsoDate(addDays(new Date(), 21)) }),
+  });
+}
+
+export function returnBook(id: string): Promise<Book> {
+  return http(`/books/${encodeURIComponent(id)}`, BookSchema, {
+    method: "PATCH",
+    body: JSON.stringify({ borrowedBy: null, dueDate: null }),
+  });
+}
+
+/** Les emprunts d'un lecteur, le plus urgent d'abord. */
+export function fetchBorrowedBy(userId: string): Promise<Book[]> {
+  const params = new URLSearchParams({ borrowedBy: userId, _sort: "dueDate" });
+  return http(`/books?${params}`, z.array(BookSchema));
 }

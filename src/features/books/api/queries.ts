@@ -1,6 +1,6 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import type { CatalogSearch } from "../search";
-import { fetchBook, fetchBooks } from "./books";
+import { fetchBook, fetchBooks, fetchBorrowedBy } from "./books";
 
 export const bookQueries = {
   all: () => ["books"] as const,
@@ -14,5 +14,10 @@ export const bookQueries = {
     queryOptions({
       queryKey: [...bookQueries.all(), "detail", id],
       queryFn: () => fetchBook(id),
+    }),
+  borrowedBy: (userId: string) =>
+    queryOptions({
+      queryKey: [...bookQueries.all(), "borrowedBy", userId],
+      queryFn: () => fetchBorrowedBy(userId),
     }),
 };
