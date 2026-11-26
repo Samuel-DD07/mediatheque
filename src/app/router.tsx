@@ -1,22 +1,35 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
-import { BookPage, CatalogPage } from "@/features/books";
-import { NotFound } from "./NotFound";
+import { createBrowserRouter, data, Navigate, type RouteObject } from "react-router";
+import { BookPage, bookLoader, CatalogPage } from "@/features/books";
+import { Spinner } from "@/shared/ui/Spinner";
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
-// Le QueryClient sera utilisé par les loaders (étape 9) : on le reçoit au lieu de l'importer.
-export function createRoutes(_queryClient: QueryClient): RouteObject[] {
+export function createRoutes(queryClient: QueryClient): RouteObject[] {
   return [
     {
       path: "/",
       element: <RootLayout />,
-      errorElement: <RouteError />,
+      errorElement: <RouteError />, // dernier filet : une erreur dans le layout lui-même
       children: [
-        { index: true, element: <Navigate to="/catalogue" replace /> },
-        { path: "catalogue", element: <CatalogPage /> },
-        { path: "catalogue/:bookId", element: <BookPage /> },
-        { path: "*", element: <NotFound /> },
+        {
+          // Route sans path : ses erreurs s'affichent dans l'<Outlet /> du layout, sous l'en-tête.
+          errorElement: <RouteError />,
+          // Au premier chargement d'une fiche, avant que son loader ait fini.
+          hydrateFallbackElement: <Spinner />,
+          children: [
+            { index: true, element: <Navigate to="/catalogue" replace /> },
+            { path: "catalogue", element: <CatalogPage /> },
+            { path: "catalogue/:bookId", element: <BookPage />, loader: bookLoader(queryClient) },
+            {
+              path: "*",
+              element: null, // jamais affiché : le loader lève toujours la 404
+              loader: () => {
+                throw data("Cette adresse ne mène nulle part.", { status: 404 });
+              },
+            },
+          ],
+        },
       ],
     },
   ];
