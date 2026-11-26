@@ -42,3 +42,22 @@ Validation (observé) : `node scripts/check-db.ts` affiche « db.json : 30 livre
 - **Q1.3** JSON n'a pas de type date : un `Date` passé dans `JSON.stringify` devient de toute façon une chaîne. La chaîne ISO `"2026-12-09"` est un format standard, lisible, triable alphabétiquement, et sans fuseau horaire caché. On ne la transforme en `Date` qu'au moment d'un calcul ou d'un affichage.
 - **Q1.4** Créer un formateur `Intl` est coûteux (chargement des données de langue) ; le créer une fois au chargement du module évite de le refaire à chaque appel, donc à chaque rendu de chaque carte. `new Date("2026-12-09")` est lu comme minuit UTC : formaté dans le fuseau local, il donnerait le 8 décembre dans un fuseau à l'ouest de Greenwich. `timeZone: "UTC"` garantit d'afficher la date écrite dans la chaîne.
 - **Q1.5** Non : avec `Record<string, string>`, l'objet n'a plus besoin de contenir chaque genre, l'oubli passe. On perd aussi le type précis de l'objet : `GENRE_LABELS.sff` (faute de frappe) compile et vaut `undefined`, et les clés ne sont plus connues de l'autocomplétion. `satisfies` vérifie la forme sans élargir le type.
+
+## Étape 2 : Composants et listes
+
+Validation (observé avec Playwright) : six cartes, pastilles colorées, « Disponible » ou « Emprunté, retour prévu le 9 décembre 2026 », aucun message dans la console.
+
+### Expérimentations
+
+- **E2.1** (observé) La console affiche `Each child in a list should have a unique "key" prop`, et `npm run lint` donne un avertissement `react(jsx-key): Missing "key" prop for element in iterator`. L'affichage reste correct : la key ne se voit pas, elle sert à React pour reconnaître chaque carte d'un rendu à l'autre.
+- **E2.2** (observé) Avec `[]`, la page affiche « 0 » sous le titre. `[].length && …` vaut `0`, et React affiche les nombres (il n'ignore que `false`, `null` et `undefined`). Il faut écrire une vraie condition booléenne : `books.length > 0 && …`.
+- **E2.3** (observé) Chaque titre se termine par « * * » : deux astérisques. En développement, `StrictMode` appelle chaque composant deux fois pour révéler les rendus impurs, et la mutation de la prop s'applique donc deux fois sur le même objet. Le linter le signale aussi : `react(immutability): This value cannot be modified`. Un composant doit être une fonction pure de ses props.
+- **E2.4** (observé) TypeScript : `Property 'bookCard' does not exist on type 'JSX.IntrinsicElements'`. Une balise en minuscule est lue comme un élément HTML natif, pas comme un composant. Au module 1, en JavaScript, le navigateur créait un élément inconnu `<bookcard>` vide : rien ne s'affichait, avec seulement un avertissement dans la console.
+- **E2.5** (observé) TypeScript refuse : `Property 'children' is missing in type '{ title: string; }' but required in type 'PanelProps'` ; à l'exécution, seul le titre s'affiche. C'est voulu : un panneau vide n'a pas de sens, `children: ReactNode` est donc obligatoire. Pour le rendre facultatif, il faudrait écrire `children?: ReactNode`.
+
+### Questions
+
+- **Q2.1** (compté dans la page) Six composants : `App`, `Panel`, `BookGrid`, `BookCard`, `GenreBadge`, `Availability`. Six instances de `BookCard` (une par livre), donc aussi six `GenreBadge` et six `Availability`. Dans le DOM, 39 éléments : `section`, `h1` et la `div` de la grille, plus 6 éléments par carte (`article`, `h2`, `div`, `span`, deux `p`). Un composant est la fonction, une instance est un usage de cette fonction à l'écran, un élément est un nœud décrit par le JSX.
+- **Q2.2** `Availability` ne lit que `borrowedBy` et `dueDate` : `Pick` dit exactement de quoi il a besoin et rien de plus. On peut donc l'appeler sans livre complet, par exemple `<Availability book={{ borrowedBy: "u2", dueDate: "2026-12-09" }} />` dans un test ou un aperçu, ou avec un objet de prêt qui n'a pas de titre ni d'ISBN.
+- **Q2.3** La key dit à React quelle instance correspond à quel livre d'un rendu à l'autre. L'index désigne une position, pas un livre : si la liste est filtrée ou triée, l'index 0 désigne un autre livre, et React garde le state de l'ancienne carte à cette position (on le verra en E3.3). `book.id` est stable et unique, il suit le livre partout.
+- **Q2.4** Tailwind est « mobile first » : `grid` seul donne une colonne, `sm:grid-cols-2` passe à 2 colonnes à partir de 640 px de large, `lg:grid-cols-4` à 4 colonnes à partir de 1024 px. Vérifié avec Playwright : 1 colonne à 500 px, 2 à 800 px, 4 à 1100 px.
