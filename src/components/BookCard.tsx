@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import type { Book } from "@/domain/book";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
@@ -14,6 +15,9 @@ export function BookCard({ book }: { book: Book }) {
       </div>
       <p>{book.author}</p>
       <Availability book={book} />
+      <Link to={`/catalogue/${book.id}`} className="justify-self-start text-sky-800 underline">
+        Voir la fiche
+      </Link>
       <button
         type="button"
         className="justify-self-start underline"

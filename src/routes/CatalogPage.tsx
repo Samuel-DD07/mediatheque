@@ -8,7 +8,7 @@ import { Panel } from "@/components/Panel";
 import { Spinner } from "@/components/Spinner";
 import { visibleBooks, type Filters } from "@/domain/filters";
 
-export default function App() {
+export function CatalogPage() {
   const [filters, setFilters] = useState<Filters>({ q: "", genre: "tous", sort: "title" });
   // Le genre est filtré par le serveur ; la recherche et le tri restent locaux.
   const query = useQuery(bookQueries.byGenre(filters.genre));

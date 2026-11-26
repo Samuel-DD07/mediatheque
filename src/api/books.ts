@@ -7,3 +7,7 @@ export function fetchBooksByGenre(genre: Genre | "tous"): Promise<Book[]> {
   if (genre !== "tous") params.set("genre", genre);
   return http(`/books?${params}`, z.array(BookSchema));
 }
+
+export function fetchBook(id: string): Promise<Book> {
+  return http(`/books/${encodeURIComponent(id)}`, BookSchema);
+}
