@@ -1,0 +1,327 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "isbn": "9782526018158",
+      "title": "Vingt mille lieues sous les mers",
+      "author": "Jules Verne",
+      "genre": "roman",
+      "year": 1870,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "2",
+      "isbn": "9782908301663",
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert",
+      "genre": "roman",
+      "year": 1857,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "3",
+      "isbn": "9782131860913",
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "genre": "roman",
+      "year": 1862,
+      "borrowedBy": "u3",
+      "dueDate": "2026-12-15"
+    },
+    {
+      "id": "4",
+      "isbn": "9782390996033",
+      "title": "Bel-Ami",
+      "author": "Guy de Maupassant",
+      "genre": "roman",
+      "year": 1885,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "5",
+      "isbn": "9782082462815",
+      "title": "Le Rouge et le Noir",
+      "author": "Stendhal",
+      "genre": "roman",
+      "year": 1830,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "6",
+      "isbn": "9782948219935",
+      "title": "La Peste",
+      "author": "Albert Camus",
+      "genre": "roman",
+      "year": 1947,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "7",
+      "isbn": "9782518190930",
+      "title": "Le Crime de l'Orient-Express",
+      "author": "Agatha Christie",
+      "genre": "policier",
+      "year": 1934,
+      "borrowedBy": "u3",
+      "dueDate": "2026-11-28"
+    },
+    {
+      "id": "8",
+      "isbn": "9782786579758",
+      "title": "Mort sur le Nil",
+      "author": "Agatha Christie",
+      "genre": "policier",
+      "year": 1937,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "9",
+      "isbn": "9782432319486",
+      "title": "Le Chien des Baskerville",
+      "author": "Arthur Conan Doyle",
+      "genre": "policier",
+      "year": 1902,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "10",
+      "isbn": "9782757491188",
+      "title": "Arsène Lupin, gentleman-cambrioleur",
+      "author": "Maurice Leblanc",
+      "genre": "policier",
+      "year": 1907,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "11",
+      "isbn": "9782625276015",
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "genre": "sf",
+      "year": 1965,
+      "borrowedBy": "u2",
+      "dueDate": "2026-12-09"
+    },
+    {
+      "id": "12",
+      "isbn": "9782895559795",
+      "title": "Fondation",
+      "author": "Isaac Asimov",
+      "genre": "sf",
+      "year": 1951,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "13",
+      "isbn": "9782711471041",
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury",
+      "genre": "sf",
+      "year": 1953,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "14",
+      "isbn": "9782974650757",
+      "title": "La Machine à explorer le temps",
+      "author": "H. G. Wells",
+      "genre": "sf",
+      "year": 1895,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "15",
+      "isbn": "9782291703426",
+      "title": "La Planète des singes",
+      "author": "Pierre Boulle",
+      "genre": "sf",
+      "year": 1963,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "16",
+      "isbn": "9782366712766",
+      "title": "Neuromancien",
+      "author": "William Gibson",
+      "genre": "sf",
+      "year": 1984,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "17",
+      "isbn": "9782842684655",
+      "title": "Le Seigneur des anneaux",
+      "author": "J. R. R. Tolkien",
+      "genre": "fantasy",
+      "year": 1954,
+      "borrowedBy": "u2",
+      "dueDate": "2026-11-20"
+    },
+    {
+      "id": "18",
+      "isbn": "9782632122336",
+      "title": "Bilbo le Hobbit",
+      "author": "J. R. R. Tolkien",
+      "genre": "fantasy",
+      "year": 1937,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "19",
+      "isbn": "9782079244028",
+      "title": "La Horde du Contrevent",
+      "author": "Alain Damasio",
+      "genre": "fantasy",
+      "year": 2004,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "20",
+      "isbn": "9782685995284",
+      "title": "Le Sorceleur",
+      "author": "Andrzej Sapkowski",
+      "genre": "fantasy",
+      "year": 1993,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "21",
+      "isbn": "9782907866668",
+      "title": "Astérix le Gaulois",
+      "author": "Goscinny et Uderzo",
+      "genre": "bd",
+      "year": 1961,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "22",
+      "isbn": "9782176031378",
+      "title": "On a marché sur la Lune",
+      "author": "Hergé",
+      "genre": "bd",
+      "year": 1954,
+      "borrowedBy": "u2",
+      "dueDate": "2026-12-02"
+    },
+    {
+      "id": "23",
+      "isbn": "9782215901099",
+      "title": "La Marque jaune",
+      "author": "Edgar P. Jacobs",
+      "genre": "bd",
+      "year": 1956,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "24",
+      "isbn": "9782281590135",
+      "title": "Le Nid des Marsupilamis",
+      "author": "Franquin",
+      "genre": "bd",
+      "year": 1960,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "25",
+      "isbn": "9782962459577",
+      "title": "Le Petit Prince",
+      "author": "Antoine de Saint-Exupéry",
+      "genre": "jeunesse",
+      "year": 1943,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "26",
+      "isbn": "9782117777419",
+      "title": "Matilda",
+      "author": "Roald Dahl",
+      "genre": "jeunesse",
+      "year": 1988,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "27",
+      "isbn": "9782215472803",
+      "title": "Le Petit Nicolas",
+      "author": "Goscinny et Sempé",
+      "genre": "jeunesse",
+      "year": 1959,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "28",
+      "isbn": "9782385280840",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "genre": "essai",
+      "year": 2011,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "29",
+      "isbn": "9782148525386",
+      "title": "Cosmos",
+      "author": "Carl Sagan",
+      "genre": "essai",
+      "year": 1980,
+      "borrowedBy": null,
+      "dueDate": null
+    },
+    {
+      "id": "30",
+      "isbn": "9782885393361",
+      "title": "L'Univers élégant",
+      "author": "Brian Greene",
+      "genre": "essai",
+      "year": 1999,
+      "borrowedBy": null,
+      "dueDate": null
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "email": "admin@mediatheque.fr",
+      "password": "admin",
+      "name": "Camille Admin",
+      "role": "admin"
+    },
+    {
+      "id": "u2",
+      "email": "lea@mediatheque.fr",
+      "password": "lea",
+      "name": "Léa Martin",
+      "role": "member"
+    },
+    {
+      "id": "u3",
+      "email": "tom@mediatheque.fr",
+      "password": "tom",
+      "name": "Tom Bernard",
+      "role": "member"
+    }
+  ]
+}
