@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { BookGrid } from "@/components/BookGrid";
 import { CatalogFilters } from "@/components/CatalogFilters";
+import { ErrorView } from "@/components/ErrorView";
 import { Panel } from "@/components/Panel";
-import { SAMPLE_BOOKS } from "@/data/sample";
+import { Spinner } from "@/components/Spinner";
 import { visibleBooks, type Filters } from "@/domain/filters";
+import { useBooks } from "@/hooks/useBooks";
 
 export default function App() {
   const [filters, setFilters] = useState<Filters>({ q: "", genre: "tous", sort: "title" });
-
-  // Valeurs dérivées : calculées pendant le rendu, jamais stockées dans un state.
-  const books = visibleBooks(SAMPLE_BOOKS, filters);
-  const count = `${books.length} ${books.length > 1 ? "livres" : "livre"}`;
+  // Le genre est filtré par le serveur ; la recherche et le tri restent locaux.
+  const { state, retry } = useBooks(filters.genre);
+  // Le serveur a déjà filtré par genre : on ne refiltre pas ici.
+  const books =
+    state.status === "success" ? visibleBooks(state.books, { ...filters, genre: "tous" }) : [];
 
   return (
     <Panel title="Catalogue">
@@ -18,8 +21,14 @@ export default function App() {
         filters={filters}
         onChange={(changes) => setFilters((previous) => ({ ...previous, ...changes }))}
       />
-      <p>{count}</p>
-      <BookGrid books={books} />
+      {state.status === "loading" && <Spinner />}
+      {state.status === "error" && <ErrorView error={state.error} onRetry={retry} />}
+      {state.status === "success" && (
+        <>
+          <p>{`${books.length} ${books.length > 1 ? "livres" : "livre"}`}</p>
+          <BookGrid books={books} />
+        </>
+      )}
     </Panel>
   );
 }
