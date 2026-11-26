@@ -4,6 +4,7 @@ import { bookQueries } from "../api/queries";
 import { BookGrid } from "../components/BookGrid";
 import { CatalogFilters } from "../components/CatalogFilters";
 import { ErrorView } from "@/shared/ui/ErrorView";
+import { plural } from "@/shared/lib/plural";
 import { Pagination } from "../components/Pagination";
 import { Panel } from "@/shared/ui/Panel";
 import { Spinner } from "@/shared/ui/Spinner";
@@ -38,7 +39,7 @@ export function CatalogPage() {
       {query.isError && <ErrorView error={query.error} onRetry={() => query.refetch()} />}
       {query.isSuccess && (
         <div className={`grid gap-4 transition-opacity ${query.isPlaceholderData ? "opacity-50" : ""}`}>
-          <p>{`${query.data.items} ${query.data.items > 1 ? "livres" : "livre"}`}</p>
+          <p>{`${query.data.items} ${plural(query.data.items, { one: "livre", other: "livres" })}`}</p>
           <BookGrid books={query.data.data} />
           <Pagination
             page={search.page}

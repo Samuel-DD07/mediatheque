@@ -1,4 +1,5 @@
 import { GENRES, GENRE_LABELS } from "../api/schemas";
+import { TitleSearch } from "./TitleSearch";
 import type { CatalogSearch, SearchChanges, SearchOptions } from "../search";
 
 type CatalogFiltersProps = {
@@ -12,11 +13,9 @@ export function CatalogFilters({ search, onChange }: CatalogFiltersProps) {
     <form className="flex flex-wrap gap-4" onSubmit={(event) => event.preventDefault()}>
       <label className="grid gap-1">
         Titre
-        <input
-          type="search"
-          className="rounded border px-2 py-1"
+        <TitleSearch
           value={search.q}
-          onChange={(event) => onChange({ q: event.target.value, page: "1" }, { replace: true })}
+          onCommit={(q) => onChange({ q, page: "1" }, { replace: true })}
         />
       </label>
       <label className="grid gap-1">

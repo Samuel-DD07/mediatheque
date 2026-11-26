@@ -349,3 +349,22 @@ Choix et écarts :
   - Tests unitaires (une fonction, sans React ni réseau) : `format.test.ts`, `schemas.test.ts` et `search.test.ts`.
   - Tests d'intégration (vraies routes, vrai routeur et vrai React Query, avec un réseau simulé par MSW et un DOM simulé par jsdom) : CatalogPage, LoginPage, AdminPage et LoansPage.
   - Ce qui reste pour Playwright : le vrai json-server et la vraie base de données ; un vrai navigateur, donc le CSS, le mode sombre, la mise en page et le portail de la modale à l'écran ; le chargement différé de la page d'administration dans le build ; le rechargement au retour sur l'onglet ; le `localStorage` après un rechargement complet de la page ; le clavier de bout en bout.
+
+## Étape 15 : Bonus (B1 et B5)
+
+Validation (observé avec Vitest) : 29 tests passent ; typecheck, lint (0 avertissement) et build sont verts. Les pistes B2, B3, B4, B6 et B7 ne sont pas faites : B3 et B4 demandent d'installer de nouveaux paquets.
+
+### B1 : recherche fluide (debounce)
+
+- `TitleSearch` garde la saisie dans un state local. Il n'écrit dans l'URL qu'après 300 ms sans frappe. Le minuteur est dans un `useRef` et il est relancé à chaque lettre. Si la page est quittée avant la fin du délai, un effet l'annule.
+- Quand l'URL change sans le champ (un lien, ou le bouton Précédent), le champ suit. C'est fait pendant le rendu, en comparant avec la dernière valeur reçue, plutôt qu'avec un effet qui ferait un rendu de plus.
+- **Mesure (observé)** : le test compte les requêtes `GET /api/books` pendant qu'on tape « fond ». Il y en a 5 sans debounce (1 au chargement, plus 1 par lettre) et 2 avec (le chargement, plus la recherche finale). J'ai vérifié que le test échoue bien si on remet l'écriture immédiate (« expected 5 to have a length of 2 »), et que le test de synchronisation échoue si on retire la mise à jour du champ.
+- Le choix entre debounce et `useDeferredValue` : `useDeferredValue` rend l'affichage plus fluide, mais il ne réduit pas le nombre de requêtes, car chaque valeur différée finit par changer la clé de requête. Ici, c'est le réseau qu'on veut épargner, donc j'ai choisi le debounce.
+
+### B5 : pluriels avec `Intl.PluralRules`
+
+- `shared/lib/plural.ts` choisit la forme du mot selon les règles du français. Elle sert pour « N livre(s) » dans le catalogue et pour « emprunt(s) » dans le compteur.
+- **Observé** (Node) :
+  - `new Intl.PluralRules("fr").select(0)` vaut `"one"` : en français, on écrit « 0 livre », au singulier ;
+  - en anglais, `select(0)` vaut `"other"` : on écrit « 0 books » ;
+  - le français a aussi la catégorie `"many"` pour 1 000 000 (« 1 000 000 de livres »). `plural` prend alors la forme plurielle, sauf si on lui en donne une autre. 1,5 est `"one"` en français, mais `"other"` en anglais.
