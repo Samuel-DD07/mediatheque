@@ -12,7 +12,7 @@ export function LoansPage() {
   return (
     <Panel title="Mes emprunts">
       {returnBook.isError && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-destructive">
           Le retour a échoué : le livre est revenu dans la liste.
         </p>
       )}

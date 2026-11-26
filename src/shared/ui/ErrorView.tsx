@@ -1,4 +1,5 @@
 import { HttpError } from "@/shared/api/http";
+import { Button } from "./button";
 
 function errorMessage(error: unknown): string {
   if (error instanceof HttpError) {
@@ -20,9 +21,9 @@ export function ErrorView({ error, onRetry }: ErrorViewProps) {
     <div role="alert" className="grid justify-items-start gap-2 rounded-xl border border-red-300 p-4 text-red-800">
       <p>{errorMessage(error)}</p>
       {onRetry && (
-        <button type="button" className="rounded border px-3 py-1" onClick={onRetry}>
+        <Button type="button" variant="outline" onClick={onRetry}>
           Réessayer
-        </button>
+        </Button>
       )}
     </div>
   );

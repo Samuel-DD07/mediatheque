@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useThemeStore } from "./store";
+import { Button } from "@/shared/ui/button";
 
 function MoonIcon() {
   return (
@@ -29,8 +30,8 @@ export function ThemeToggle() {
 
   const label = theme === "dark" ? "Passer au thème clair" : "Passer au thème sombre";
   return (
-    <button type="button" onClick={toggle} aria-label={label} title={label} className="rounded p-1">
+    <Button type="button" variant="ghost" size="icon" onClick={toggle} aria-label={label} title={label}>
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-    </button>
+    </Button>
   );
 }

@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { GenreBadge, type Book } from "@/features/books";
 import { daysUntil, formatDate, formatDueIn } from "@/shared/lib/format";
+import { Button } from "@/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
 
 type LoanRowProps = {
   book: Book;
@@ -14,23 +16,23 @@ export function LoanRow({ book, onReturn }: LoanRowProps) {
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border p-4">
       <div className="grid flex-1 gap-1">
-        <Link to={`/catalogue/${book.id}`} className="font-semibold text-sky-800 underline">
+        <Link to={`/catalogue/${book.id}`} className="font-semibold text-primary underline underline-offset-4">
           {book.title}
         </Link>
         <div>
           <GenreBadge genre={book.genre} />
         </div>
         {dueDate && (
-          <p className={late ? "font-medium text-red-700" : ""}>
+          <p className={cn(late && "font-medium text-destructive")}>
             {late
               ? `En retard : ${formatDueIn(dueDate)} (${formatDate(dueDate)})`
               : `À rendre ${formatDueIn(dueDate)} (${formatDate(dueDate)})`}
           </p>
         )}
       </div>
-      <button type="button" className="rounded border px-3 py-1" onClick={() => onReturn(book.id)}>
+      <Button type="button" variant="outline" onClick={() => onReturn(book.id)}>
         Rendre
-      </button>
+      </Button>
     </li>
   );
 }

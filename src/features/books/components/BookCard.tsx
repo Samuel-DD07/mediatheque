@@ -6,6 +6,7 @@ import type { Book } from "../api/schemas";
 import { catalogLinkState } from "../catalog-link";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
+import { Button } from "@/shared/ui/button";
 
 export function BookCard({ book }: { book: Book }) {
   const [showDetails, setShowDetails] = useState(false);
@@ -28,20 +29,21 @@ export function BookCard({ book }: { book: Book }) {
       <Link
         to={`/catalogue/${book.id}`}
         state={catalogLinkState(location.search)}
-        className="justify-self-start text-sky-800 underline"
+        className="justify-self-start text-primary underline underline-offset-4"
         onMouseEnter={prefetch}
         onFocus={prefetch}
       >
         Voir la fiche
       </Link>
-      <button
+      <Button
         type="button"
-        className="justify-self-start underline"
+        variant="link"
+        className="justify-self-start px-0"
         aria-expanded={showDetails}
         onClick={() => setShowDetails((shown) => !shown)}
       >
         {showDetails ? "Moins d'infos" : "Plus d'infos"}
-      </button>
+      </Button>
       {showDetails && (
         <dl className="grid grid-cols-[auto_1fr] gap-x-2 text-sm">
           <dt>Année</dt>

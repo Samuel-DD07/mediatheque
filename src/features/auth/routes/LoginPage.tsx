@@ -7,6 +7,7 @@ import { Panel } from "@/shared/ui/Panel";
 import { login } from "../api";
 import { safeRedirect } from "../redirect";
 import { useAuthStore } from "../store";
+import { Button } from "@/shared/ui/button";
 
 type LoginState = { error: string | null; email: string };
 
@@ -14,9 +15,9 @@ type LoginState = { error: string | null; email: string };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="justify-self-start rounded border px-3 py-1 disabled:opacity-50">
+    <Button type="submit" disabled={pending} className="justify-self-start">
       {pending ? "Connexion…" : "Se connecter"}
-    </button>
+    </Button>
   );
 }
 
@@ -52,7 +53,7 @@ export function LoginPage() {
         <Field label="E-mail" name="email" type="email" autoComplete="username" required defaultValue={state.email} />
         <Field label="Mot de passe" name="password" type="password" autoComplete="current-password" required />
         {state.error && (
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-destructive">
             {state.error}
           </p>
         )}

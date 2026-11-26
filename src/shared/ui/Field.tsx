@@ -1,4 +1,5 @@
 import { useId, type ComponentProps } from "react";
+import { cn } from "../lib/utils";
 
 type FieldProps = ComponentProps<"input"> & {
   label: string;
@@ -15,13 +16,13 @@ export function Field({ label, error, className, ...inputProps }: FieldProps) {
       <label htmlFor={id}>{label}</label>
       <input
         id={id}
-        className={`rounded border px-2 py-1 ${className ?? ""}`}
+        className={cn("rounded border bg-transparent px-2 py-1", className)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...inputProps}
       />
       {error && (
-        <p id={errorId} className="text-sm text-red-700">
+        <p id={errorId} className="text-sm text-destructive">
           {error}
         </p>
       )}

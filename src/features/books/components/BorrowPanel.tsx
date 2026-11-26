@@ -5,6 +5,7 @@ import { formatDueIn } from "@/shared/lib/format";
 import { useBorrowBook } from "../api/mutations";
 import type { Book } from "../api/schemas";
 import { Availability } from "./Availability";
+import { Button } from "@/shared/ui/button";
 
 // Le serveur renvoie un code, le client choisit les mots.
 function borrowErrorMessage(error: Error): string {
@@ -29,21 +30,21 @@ export function BorrowPanel({ book }: { book: Book }) {
       <Availability book={book} />
       {book.borrowedBy === null &&
         (user ? (
-          <button
+          <Button
             type="button"
-            className="rounded border px-3 py-1 disabled:opacity-50"
+            className="justify-self-start"
             disabled={borrow.isPending}
             onClick={() => borrow.mutate({ id: book.id, userId: user.id })}
           >
             {borrow.isPending ? "Emprunt…" : "Emprunter"}
-          </button>
+          </Button>
         ) : (
-          <Link to={loginHref(location.pathname)} className="text-sky-800 underline">
+          <Link to={loginHref(location.pathname)} className="text-primary underline underline-offset-4">
             Se connecter pour emprunter
           </Link>
         ))}
       {borrow.isError && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-destructive">
           {borrowErrorMessage(borrow.error)}
         </p>
       )}

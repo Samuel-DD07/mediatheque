@@ -13,7 +13,7 @@ export function BookPage() {
 
   return (
     <article className="grid justify-items-start gap-3 p-6">
-      <Link to={catalogBackHref(location.state)} className="text-sky-800 underline">
+      <Link to={catalogBackHref(location.state)} className="text-primary underline underline-offset-4">
         ← Retour au catalogue
       </Link>
       <h1 className="text-2xl font-bold">{book.title}</h1>

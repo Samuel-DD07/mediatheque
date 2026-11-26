@@ -5,6 +5,7 @@ import { HttpError } from "@/shared/api/http";
 import { Field } from "@/shared/ui/Field";
 import { useCreateBook } from "../api/mutations";
 import { BookInputSchema, GENRE_LABELS, GENRES, type Book, type BookInput } from "../api/schemas";
+import { Button } from "@/shared/ui/button";
 
 type BookFormProps = { onCreated: (book: Book) => void };
 
@@ -56,20 +57,16 @@ export function BookForm({ onCreated }: BookFormProps) {
             </option>
           ))}
         </select>
-        {errors.genre && <p className="text-sm text-red-700">{errors.genre.message}</p>}
+        {errors.genre && <p className="text-sm text-destructive">{errors.genre.message}</p>}
       </div>
       {errors.root && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-destructive">
           {errors.root.message}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="justify-self-start rounded border px-4 py-2 disabled:opacity-50"
-      >
+      <Button type="submit" disabled={isSubmitting} className="justify-self-start">
         {isSubmitting ? "Enregistrement…" : "Ajouter le livre"}
-      </button>
+      </Button>
     </form>
   );
 }
