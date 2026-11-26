@@ -3,7 +3,7 @@
 //   node scripts/check-db.ts db-corrompu.json
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import { BookSchema } from "../src/domain/book.ts";
+import { BookSchema } from "../src/features/books/api/schemas.ts";
 
 const file = process.argv[2] ?? "db.json";
 const DbSchema = z.object({ books: z.array(z.unknown()) });

@@ -1,5 +1,5 @@
-import type { Book } from "@/domain/book";
-import { formatDate } from "@/lib/format";
+import type { Book } from "../api/schemas";
+import { formatDate } from "@/shared/lib/format";
 
 export function Availability({ book }: { book: Pick<Book, "borrowedBy" | "dueDate"> }) {
   if (book.borrowedBy === null) {

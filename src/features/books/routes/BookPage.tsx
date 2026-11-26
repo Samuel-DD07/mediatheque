@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
-import { HttpError } from "@/api/http";
-import { bookQueries } from "@/api/queries";
-import { Availability } from "@/components/Availability";
-import { ErrorView } from "@/components/ErrorView";
-import { GenreBadge } from "@/components/GenreBadge";
-import { Spinner } from "@/components/Spinner";
+import { HttpError } from "@/shared/api/http";
+import { bookQueries } from "../api/queries";
+import { Availability } from "../components/Availability";
+import { ErrorView } from "@/shared/ui/ErrorView";
+import { GenreBadge } from "../components/GenreBadge";
+import { Spinner } from "@/shared/ui/Spinner";
 
 export function BookPage() {
   const { bookId = "" } = useParams(); // string | undefined : l'URL n'est pas typée

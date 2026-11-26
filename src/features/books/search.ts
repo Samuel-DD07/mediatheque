@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { GENRES } from "@/domain/book";
-import { SORTS } from "@/domain/filters";
+import { GENRES } from "./api/schemas";
+
+export const SORTS = ["title", "-year"] as const;
+export type Sort = (typeof SORTS)[number];
 
 // L'URL est une donnée externe : toute valeur absente ou invalide devient la valeur par défaut.
 export const CatalogSearchSchema = z.object({

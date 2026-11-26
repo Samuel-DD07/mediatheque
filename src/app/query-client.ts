@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { HttpError } from "@/api/http";
+import { HttpError } from "@/shared/api/http";
 
 // Créé une seule fois, hors de tout composant : c'est lui qui garde le cache.
 export const queryClient = new QueryClient({

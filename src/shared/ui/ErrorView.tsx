@@ -1,4 +1,4 @@
-import { HttpError } from "@/api/http";
+import { HttpError } from "@/shared/api/http";
 
 function errorMessage(error: unknown): string {
   if (error instanceof HttpError) {

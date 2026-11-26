@@ -1,4 +1,4 @@
-import { GENRE_LABELS, type Genre } from "@/domain/book";
+import { GENRE_LABELS, type Genre } from "../api/schemas";
 
 const GENRE_COLORS = {
   roman: "bg-amber-100 text-amber-900",

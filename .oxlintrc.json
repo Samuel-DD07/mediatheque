@@ -1,8 +1,28 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["react", "typescript", "oxc", "import"],
+  "ignorePatterns": ["dist"],
   "rules": {
     "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/**"],
+      "rules": { "no-restricted-imports": ["error", { "patterns": [{
+        "group": ["@/features/**", "@/app/**"],
+        "message": "shared/ ne dépend d'aucune feature" }] }] }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": { "no-restricted-imports": ["error", { "patterns": [{
+        "group": ["@/features/*/**", "@/app/**"],
+        "message": "Importer une autre feature par son index.ts" }] }] }
+    },
+    {
+      "files": ["src/shared/ui/**", "src/app/router.tsx", "src/test/**"],
+      "rules": { "react/only-export-components": "off" }
+    }
+  ]
 }

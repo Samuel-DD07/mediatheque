@@ -1,5 +1,5 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
-import type { CatalogSearch } from "@/search";
+import type { CatalogSearch } from "../search";
 import { fetchBook, fetchBooks } from "./books";
 
 export const bookQueries = {

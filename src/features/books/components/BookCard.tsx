@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import type { Book } from "@/domain/book";
+import type { Book } from "../api/schemas";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
 

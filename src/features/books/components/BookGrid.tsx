@@ -1,4 +1,4 @@
-import type { Book } from "@/domain/book";
+import type { Book } from "../api/schemas";
 import { BookCard } from "./BookCard";
 
 export function BookGrid({ books }: { books: readonly Book[] }) {

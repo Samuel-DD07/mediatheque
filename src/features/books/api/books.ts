@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { BookSchema, type Book } from "@/domain/book";
-import type { CatalogSearch } from "@/search";
-import { http } from "./http";
+import { BookSchema, type Book } from "./schemas";
+import type { CatalogSearch } from "../search";
+import { http } from "@/shared/api/http";
 
 const PAGE_SIZE = import.meta.env.VITE_PAGE_SIZE;
 
