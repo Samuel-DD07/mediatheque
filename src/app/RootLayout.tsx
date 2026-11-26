@@ -34,6 +34,12 @@ export function RootLayout() {
               <LoanCount userId={user.id} />
             </span>
           )}
+          {/* Confort d'affichage seulement : c'est l'API qui doit refuser un non-admin. */}
+          {user?.role === "admin" && (
+            <NavLink to="/admin" className={linkClass}>
+              Administration
+            </NavLink>
+          )}
         </nav>
         <div className="ml-auto flex items-center gap-4">
           <ThemeToggle />

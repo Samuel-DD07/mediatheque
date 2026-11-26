@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BookSchema, type Book } from "./schemas";
+import { BookSchema, type Book, type BookInput } from "./schemas";
 import type { CatalogSearch } from "../search";
 import { http } from "@/shared/api/http";
 import { addDays, toIsoDate } from "@/shared/lib/format";
@@ -47,4 +47,9 @@ export function returnBook(id: string): Promise<Book> {
 export function fetchBorrowedBy(userId: string): Promise<Book[]> {
   const params = new URLSearchParams({ borrowedBy: userId, _sort: "dueDate" });
   return http(`/books?${params}`, z.array(BookSchema));
+}
+
+/** Ajout d'un livre (admin). Le serveur revérifie tout et répond 409 isbn_taken si l'ISBN existe déjà. */
+export function createBook(input: BookInput): Promise<Book> {
+  return http("/books", BookSchema, { method: "POST", body: JSON.stringify(input) });
 }
