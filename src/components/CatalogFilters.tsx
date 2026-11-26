@@ -1,12 +1,13 @@
 import { GENRES, GENRE_LABELS } from "@/domain/book";
-import { parseGenre, parseSort, type Filters } from "@/domain/filters";
+import type { CatalogSearch, SearchChanges, SearchOptions } from "@/search";
 
 type CatalogFiltersProps = {
-  filters: Filters;
-  onChange: (changes: Partial<Filters>) => void;
+  search: CatalogSearch;
+  onChange: (changes: SearchChanges, options?: SearchOptions) => void;
 };
 
-export function CatalogFilters({ filters, onChange }: CatalogFiltersProps) {
+// Tout changement de filtre revient à la page 1.
+export function CatalogFilters({ search, onChange }: CatalogFiltersProps) {
   return (
     <form className="flex flex-wrap gap-4" onSubmit={(event) => event.preventDefault()}>
       <label className="grid gap-1">
@@ -14,16 +15,16 @@ export function CatalogFilters({ filters, onChange }: CatalogFiltersProps) {
         <input
           type="search"
           className="rounded border px-2 py-1"
-          value={filters.q}
-          onChange={(event) => onChange({ q: event.target.value })}
+          value={search.q}
+          onChange={(event) => onChange({ q: event.target.value, page: "1" }, { replace: true })}
         />
       </label>
       <label className="grid gap-1">
         Genre
         <select
           className="rounded border px-2 py-1"
-          value={filters.genre}
-          onChange={(event) => onChange({ genre: parseGenre(event.target.value) })}
+          value={search.genre}
+          onChange={(event) => onChange({ genre: event.target.value, page: "1" })}
         >
           <option value="tous">Tous les genres</option>
           {GENRES.map((genre) => (
@@ -37,8 +38,8 @@ export function CatalogFilters({ filters, onChange }: CatalogFiltersProps) {
         Tri
         <select
           className="rounded border px-2 py-1"
-          value={filters.sort}
-          onChange={(event) => onChange({ sort: parseSort(event.target.value) })}
+          value={search.sort}
+          onChange={(event) => onChange({ sort: event.target.value, page: "1" })}
         >
           <option value="title">Titre (A → Z)</option>
           <option value="-year">Plus récents</option>

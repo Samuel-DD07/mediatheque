@@ -1,13 +1,14 @@
-import { queryOptions } from "@tanstack/react-query";
-import type { Genre } from "@/domain/book";
-import { fetchBook, fetchBooksByGenre } from "./books";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
+import type { CatalogSearch } from "@/search";
+import { fetchBook, fetchBooks } from "./books";
 
 export const bookQueries = {
   all: () => ["books"] as const,
-  byGenre: (genre: Genre | "tous") =>
+  list: (filters: CatalogSearch) =>
     queryOptions({
-      queryKey: [...bookQueries.all(), "list", genre],
-      queryFn: () => fetchBooksByGenre(genre),
+      queryKey: [...bookQueries.all(), "list", filters],
+      queryFn: () => fetchBooks(filters),
+      placeholderData: keepPreviousData,
     }),
   detail: (id: string) =>
     queryOptions({
