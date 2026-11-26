@@ -18,7 +18,7 @@ type ErrorViewProps = {
 
 export function ErrorView({ error, onRetry }: ErrorViewProps) {
   return (
-    <div role="alert" className="grid justify-items-start gap-2 rounded-xl border border-red-300 p-4 text-red-800">
+    <div role="alert" className="grid justify-items-start gap-2 rounded-xl border border-destructive/40 p-4 text-destructive">
       <p>{errorMessage(error)}</p>
       {onRetry && (
         <Button type="button" variant="outline" onClick={onRetry}>

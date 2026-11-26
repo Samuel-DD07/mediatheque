@@ -315,3 +315,37 @@ Choix et écarts :
 - **Q13.1** Avantage : le code est à nous. On le lit, on le modifie (traduction de « Close », par exemple) sans attendre une version de la librairie ni la contourner. Inconvénient : on ne reçoit plus les corrections automatiquement. Un correctif d'accessibilité ou de sécurité publié par shadcn ne nous arrive pas avec un `npm update` : il faut le reporter à la main, et nos modifications compliquent ce report.
 - **Q13.2** Radix (headless) fournit le **comportement** sans l'apparence : piège du focus, Échap, rôles ARIA, portail. Le style est à nous (ici Tailwind). MUI fournit tout, comportement **et** apparence (Material Design) : on va plus vite au début, mais changer le look veut dire surcharger ses styles, et on hérite de son poids et de ses choix. shadcn = Radix + un style Tailwind copié chez nous.
 - **Q13.3** Styled-components calcule le CSS **pendant l'exécution**, dans le navigateur : à chaque rendu, il génère des styles et les injecte dans la page. Ça coûte du temps à l'écran, ça s'accorde mal avec le rendu serveur et les composants serveur (qui n'exécutent pas ce code côté client), et ça ajoute une librairie au bundle. Tailwind produit un **fichier CSS fixe au build** : au runtime il n'y a que des noms de classes, rien à calculer.
+
+## Étape 14 : Tests, Vitest, Testing Library et MSW
+
+Validation (observé) : `npm run test:run` passe 25 tests dans 7 fichiers, en 1,5 s environ ; typecheck, lint (0 avertissement) et build sont verts.
+
+Choix et écarts :
+- Le mini-serveur MSW (`src/test/handlers.ts`) garde 4 livres en mémoire. Deux sont empruntés par u2 (Dune, Les Misérables). `resetBooks()` les remet à zéro après chaque test. Il imite aussi les refus du vrai serveur : 404, ISBN déjà pris (409), livre déjà emprunté et limite de prêts (409), et mauvais mot de passe (401).
+- `onUnhandledFrame: "error"` : avec MSW 3, c'est le nom de l'ancienne option `onUnhandledRequest`. Toute requête sans handler fait échouer le test.
+- Le fuseau est fixé à `Europe/Paris` dans `vite.config.ts` (`test.env.TZ`) : les tests de dates donnent le même résultat sur toutes les machines.
+- Au passage, `ErrorView` utilise maintenant les couleurs du thème (`text-destructive`). C'était la dernière couleur fixe oubliée à l'étape 13.
+- Tests ajoutés en plus de la liste du sujet : la redirection d'un lecteur hors de l'administration, et le cas « fiche inexistante → page 404 ».
+
+### Expérimentations
+
+- **E14.1** (observé) Sans `retry: false`, un seul test échoue : « affiche une erreur si le serveur répond 500 » (`Unable to find role="alert"` après environ 1 s). React Query refait la requête 3 fois, avec une attente croissante entre les essais (1 s, puis 2 s, puis 4 s). Or `findBy` abandonne au bout de 1 s, avant que l'erreur ne s'affiche. Le test 404, lui, passe encore : la fiche est chargée par le loader avec `ensureQueryData`/`fetchQuery`, qui ne refait pas d'essai par défaut.
+- **E14.2** (observé) Avec `getByRole` à la place de `findByRole`, « affiche le catalogue » échoue tout de suite (en 54 ms), car l'élément est introuvable. `getBy` cherche une seule fois, au moment de l'appel, et à ce moment la réponse de MSW n'est pas encore arrivée. `findBy` réessaie jusqu'à ce que l'élément apparaisse, pendant 1 s au plus.
+- **E14.3** (observé) Avec la clé de requête sans les filtres, seul « filtre par genre et écrit le filtre dans l'URL » échoue : « 2 livres » n'apparaît jamais, parce que la clé ne change pas et que le cache renvoie l'ancienne liste. « Relit le filtre depuis l'URL » passe quand même, parce que le premier chargement se fait déjà avec le bon filtre. Conclusion : un test ne protège que contre ce qu'il fait vraiment. Celui-ci a de la valeur parce qu'il change le filtre **pendant** la session, comme un vrai utilisateur.
+- **E14.4** (observé) Les 2 tests de connexion échouent. MSW affiche : « [MSW] Error: intercepted a request without a matching request handler: • POST /api/login … If you still wish to intercept this unhandled request, please create a request handler for it. » Ce message vient de l'option `onUnhandledFrame: "error"` de `server.listen()`.
+- **E14.5** (observé) Avec `toISOString()` dans `toIsoDate` et le fuseau de Paris, 2 tests échouent :
+  - « toIsoDate garde le jour local… » : `2025-12-31` au lieu de `2026-01-01` ;
+  - « addDays… » : `2026-12-15` au lieu de `2026-12-16`.
+  
+  À 0 h 30 à Paris, il est encore 23 h 30 la veille en UTC. Ensuite, sans `env: { TZ }` et avec `TZ=UTC`, les 25 tests passent, **bug compris** : en UTC, l'heure locale et l'heure UTC sont les mêmes, donc le bug ne se voit pas. Un test de dates qui dépend du fuseau de la machine peut donc être vert chez quelqu'un et rouge chez un autre (ou sur le serveur d'intégration continue). D'où le fuseau fixé dans la configuration.
+- **E14.6** (observé) Avec `server.resetHandlers()` en commentaire, les 25 tests passent quand même. C'est un hasard d'ordre : le test qui suit celui de l'erreur 500 (la fiche 404) n'appelle pas la liste. J'ai ajouté, juste pour l'essai, une copie de « affiche le catalogue » après le test 500 : elle échoue (`Unable to find role="heading" and name "Dune"`), parce que le handler 500 ajouté par `server.use` est toujours actif. Remise en place, la ligne la fait passer. Le risque, c'est donc qu'un test dépende de l'ordre : il échoue seulement quand on ajoute ou déplace un test, loin de la vraie cause. (Chaque fichier a son propre serveur, donc la fuite reste dans le même fichier.)
+
+### Questions
+
+- **Q14.1** `vi.mock` remplace nos fonctions d'API par des fausses : le test ne passerait plus par `fetch`, par l'URL construite (`?genre=sf&_page=…`), par les en-têtes, par la lecture des codes 404/409/500, ni par la validation Zod de la réponse. Or c'est là que les bugs se cachent. MSW n'intercepte qu'au niveau du réseau : tout notre code tourne pour de vrai, et on peut changer l'organisation des fichiers sans réécrire les tests.
+- **Q14.2** Le rôle et le label sont ce que l'utilisateur perçoit, et ce qu'un lecteur d'écran annonce. Un test qui trouve un « bouton Emprunter » vérifie donc aussi l'accessibilité. Les classes CSS changent dès qu'on retouche le style (l'étape 13 les a toutes modifiées, sans casser un seul test). Un `data-testid` n'existe que pour le test : il reste vert même si le bouton n'a plus de nom lisible.
+- **Q14.3** Le cache est un état partagé. Avec un seul QueryClient pour tous les tests, un test trouverait les données du précédent dans le cache : il passerait sans appeler le serveur, ou afficherait une liste d'avant un emprunt. Le résultat dépendrait alors de l'ordre des tests. Un client neuf (avec `retry: false`) donne à chaque test un point de départ vide et connu.
+- **Q14.4**
+  - Tests unitaires (une fonction, sans React ni réseau) : `format.test.ts`, `schemas.test.ts` et `search.test.ts`.
+  - Tests d'intégration (vraies routes, vrai routeur et vrai React Query, avec un réseau simulé par MSW et un DOM simulé par jsdom) : CatalogPage, LoginPage, AdminPage et LoansPage.
+  - Ce qui reste pour Playwright : le vrai json-server et la vraie base de données ; un vrai navigateur, donc le CSS, le mode sombre, la mise en page et le portail de la modale à l'écran ; le chargement différé de la page d'administration dans le build ; le rechargement au retour sur l'onglet ; le `localStorage` après un rechargement complet de la page ; le clavier de bout en bout.
