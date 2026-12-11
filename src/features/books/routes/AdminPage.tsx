@@ -12,16 +12,13 @@ import {
 import { Panel } from "@/shared/ui/Panel";
 import { BookForm } from "../components/BookForm";
 
-// Export par défaut : c'est ce que lazy() attend du module importé dynamiquement.
 export default function AdminPage() {
   const navigate = useNavigate();
-  // Modale contrôlée : c'est nous qui décidons quand elle se ferme (après la création).
   const [open, setOpen] = useState(false);
 
   return (
     <Panel title="Administration">
       <Dialog open={open} onOpenChange={setOpen}>
-        {/* DialogTrigger, et pas un simple onClick : Radix sait ainsi où rendre le focus à la fermeture. */}
         <DialogTrigger asChild>
           <Button type="button" className="justify-self-start">
             Nouveau livre

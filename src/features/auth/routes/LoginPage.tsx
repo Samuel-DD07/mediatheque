@@ -11,7 +11,6 @@ import { Button } from "@/shared/ui/button";
 
 type LoginState = { error: string | null; email: string };
 
-// useFormStatus lit l'état du <form> parent : il doit être appelé dans un composant enfant du form.
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -49,7 +48,6 @@ export function LoginPage() {
   return (
     <Panel title="Connexion">
       <form action={formAction} className="grid max-w-sm gap-4">
-        {/* Après l'action, React vide le formulaire : defaultValue remet l'e-mail saisi. */}
         <Field label="E-mail" name="email" type="email" autoComplete="username" required defaultValue={state.email} />
         <Field label="Mot de passe" name="password" type="password" autoComplete="current-password" required />
         {state.error && (

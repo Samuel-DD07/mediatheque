@@ -24,7 +24,6 @@ export function BookForm({ onCreated }: BookFormProps) {
 
   const onSubmit = async (input: BookInput) => {
     try {
-      // On attend la réponse : isSubmitting reste vrai, le bouton reste désactivé.
       const book = await createBook.mutateAsync(input);
       onCreated(book);
     } catch (error) {
@@ -37,7 +36,6 @@ export function BookForm({ onCreated }: BookFormProps) {
   };
 
   return (
-    // noValidate : pas de bulles du navigateur, c'est le schéma Zod qui valide.
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="grid max-w-md gap-4">
       <Field label="Titre" {...register("title")} error={errors.title?.message} />
       <Field label="Auteur" {...register("author")} error={errors.author?.message} />

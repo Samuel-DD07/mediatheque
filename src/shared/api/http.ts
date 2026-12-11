@@ -15,7 +15,6 @@ export class HttpError extends Error {
 
 const ErrorBodySchema = z.object({ error: z.string() });
 
-/** Le seul appel à fetch du projet : chaque réponse est validée par `schema`. */
 export async function http<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> {
   const response = await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
     ...init,

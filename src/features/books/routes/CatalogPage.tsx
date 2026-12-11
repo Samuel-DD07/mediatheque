@@ -31,7 +31,6 @@ export function CatalogPage() {
   return (
     <Panel title="Catalogue">
       <CatalogFilters
-        // Le champ affiche la saisie brute : le schéma la « trim », ce qui mangerait les espaces tapés.
         search={{ ...search, q: params.get("q") ?? "" }}
         onChange={changeSearch}
       />

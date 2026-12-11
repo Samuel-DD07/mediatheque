@@ -1,7 +1,6 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
-// Le thème est passé par l'appelant (shared/ ne connaît pas le store du thème).
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner

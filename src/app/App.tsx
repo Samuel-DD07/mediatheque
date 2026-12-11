@@ -10,7 +10,6 @@ type AppProps = {
   router: DataRouter;
 };
 
-// Reçoit ses dépendances : main.tsx crée les vraies, les tests en créent des neuves.
 export function App({ queryClient, router }: AppProps) {
   const theme = useThemeStore((state) => state.theme);
   return (

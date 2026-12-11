@@ -115,7 +115,7 @@ async function handle(req, res) {
     return send(res, 200, book);
   }
 
-  await db.read(); // relire db.json : un npm run db:reset est pris en compte
+  await db.read();
   return app.handler(req, res);
 }
 

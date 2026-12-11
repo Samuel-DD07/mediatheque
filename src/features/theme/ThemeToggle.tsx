@@ -23,7 +23,6 @@ export function ThemeToggle() {
   const theme = useThemeStore((state) => state.theme);
   const toggle = useThemeStore((state) => state.toggle);
 
-  // Synchroniser React avec un système extérieur (la classe de <html>) : c'est le rôle d'un effet.
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);

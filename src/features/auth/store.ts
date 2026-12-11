@@ -9,7 +9,6 @@ type AuthState = {
   logout: () => void;
 };
 
-// Ce qui est relu depuis le localStorage : n'importe qui peut y écrire, donc on valide.
 const PersistedAuthSchema = z.object({ user: UserSchema.nullable() });
 
 export const useAuthStore = create<AuthState>()(
@@ -21,7 +20,7 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "mediatheque-auth",
-      partialize: (state) => ({ user: state.user }), // les fonctions ne se sauvegardent pas
+      partialize: (state) => ({ user: state.user }),
       merge: (persisted, current) => {
         const result = PersistedAuthSchema.safeParse(persisted);
         return result.success ? { ...current, user: result.data.user } : current;
@@ -30,7 +29,6 @@ export const useAuthStore = create<AuthState>()(
   ),
 );
 
-/** Pour les pages sous RequireAuth : l'utilisateur est forcément là, sinon c'est un bug de routage. */
 export function useCurrentUser(): User {
   const user = useAuthStore((state) => state.user);
   if (!user) {

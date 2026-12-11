@@ -6,9 +6,8 @@ import { BorrowPanel } from "../components/BorrowPanel";
 import { GenreBadge } from "../components/GenreBadge";
 
 export function BookPage() {
-  const { bookId = "" } = useParams(); // string | undefined : l'URL n'est pas typée
+  const { bookId = "" } = useParams();
   const location = useLocation();
-  // Le loader a déjà rempli le cache (ou levé la 404) : data est toujours un Book.
   const { data: book } = useSuspenseQuery(bookQueries.detail(bookId));
 
   return (

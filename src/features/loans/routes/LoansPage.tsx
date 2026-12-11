@@ -5,7 +5,7 @@ import { Panel } from "@/shared/ui/Panel";
 import { LoanRow } from "../components/LoanRow";
 
 export function LoansPage() {
-  const user = useCurrentUser(); // la route est sous RequireAuth
+  const user = useCurrentUser();
   const { data: books } = useSuspenseQuery(bookQueries.borrowedBy(user.id));
   const returnBook = useReturnBook(user.id);
 

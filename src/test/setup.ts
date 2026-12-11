@@ -5,12 +5,11 @@ import { useAuthStore } from "@/features/auth";
 import { resetBooks } from "./handlers";
 import { server } from "./server";
 
-// Une requête sans handler fait échouer le test : on ne parle jamais au vrai réseau par erreur.
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 
 afterEach(() => {
   cleanup();
-  server.resetHandlers(); // retire les handlers ajoutés par un test (erreur 500…)
+  server.resetHandlers();
   resetBooks();
   useAuthStore.setState({ user: null });
   localStorage.clear();

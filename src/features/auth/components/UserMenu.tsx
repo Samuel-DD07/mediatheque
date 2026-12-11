@@ -9,7 +9,6 @@ export function UserMenu() {
   const location = useLocation();
 
   if (!user) {
-    // Après connexion, on revient sur la page où l'on était (sauf la page de connexion elle-même).
     const here = location.pathname === "/login" ? "/catalogue" : location.pathname + location.search;
     return (
       <Link to={loginHref(here)} className="underline">

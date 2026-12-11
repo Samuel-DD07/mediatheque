@@ -14,7 +14,6 @@ export function RootLayout() {
 
   return (
     <>
-      {/* Barre fine pendant qu'un loader travaille : l'ancienne page reste affichée. */}
       <div
         aria-hidden="true"
         className={cn(
@@ -41,7 +40,6 @@ export function RootLayout() {
               <LoanCount userId={user.id} />
             </span>
           )}
-          {/* Confort d'affichage seulement : c'est l'API qui doit refuser un non-admin. */}
           {user?.role === "admin" && (
             <NavLink to="/admin" className={linkClass}>
               Administration

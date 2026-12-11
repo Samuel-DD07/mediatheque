@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { addDays, daysUntil, formatDate, formatDueIn, toIsoDate } from "./format";
 
-// Les tests tournent avec TZ=Europe/Paris (vite.config.ts) : mêmes résultats sur tous les postes.
 const today = new Date(2026, 10, 25, 15, 0); // 25 novembre 2026, 15 h
 
 describe("format", () => {

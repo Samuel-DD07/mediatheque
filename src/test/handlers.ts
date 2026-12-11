@@ -2,8 +2,6 @@ import { delay, http, HttpResponse } from "msw";
 import type { Book } from "@/features/books";
 import type { User } from "@/features/auth";
 
-// Un mini json-server en mémoire : mêmes adresses, mêmes réponses, mêmes erreurs que server.mjs.
-
 export const lea: User = { id: "u2", email: "lea@mediatheque.fr", name: "Léa Martin", role: "member" };
 export const admin: User = { id: "u1", email: "admin@mediatheque.fr", name: "Camille Admin", role: "admin" };
 const passwords: Record<string, { user: User; password: string }> = {
@@ -68,7 +66,7 @@ export const handlers = [
       result = [...result].sort((a, b) => String(a[key]).localeCompare(String(b[key]), "fr", { numeric: true }) * dir);
     }
     const page = params.get("_page");
-    if (!page) return HttpResponse.json(result); // sans _page : un simple tableau, comme json-server
+    if (!page) return HttpResponse.json(result);
     const perPage = Number(params.get("_per_page") ?? 10);
     const start = (Number(page) - 1) * perPage;
     return HttpResponse.json({
@@ -111,7 +109,7 @@ export const handlers = [
   http.post("*/api/login", async ({ request }) => {
     const { email, password } = (await request.json()) as { email: string; password: string };
     const account = passwords[email];
-    await delay(); // un petit délai réaliste : laisse voir « Connexion… »
+    await delay();
     return account && account.password === password
       ? HttpResponse.json(account.user)
       : HttpResponse.json({ error: "invalid_credentials" }, { status: 401 });

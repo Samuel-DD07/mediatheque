@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-/* Les classes dark: suivent la classe .dark posée sur <html> par ThemeToggle. */
 @custom-variant dark (&:is(.dark *));
 
 /* Barres de défilement et champs natifs en sombre aussi. */

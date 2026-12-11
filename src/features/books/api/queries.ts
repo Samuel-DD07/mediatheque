@@ -10,7 +10,6 @@ export const bookQueries = {
       queryFn: () => fetchBooks(filters),
       placeholderData: keepPreviousData,
     }),
-  // Liste infinie : chaque « page » du cache est un paquet de 8 livres.
   newBooks: () =>
     infiniteQueryOptions({
       queryKey: [...bookQueries.all(), "new"],

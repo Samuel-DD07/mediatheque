@@ -52,7 +52,6 @@ export const BookInputSchema = z.object({
     .max(currentYear, `Année dans le futur (${currentYear} au plus tard)`),
 });
 
-/** Ce que renvoie l'API : la saisie, plus les champs gérés par le serveur. */
 export const BookSchema = BookInputSchema.extend({
   id: z.string(),
   borrowedBy: z.string().nullable(),

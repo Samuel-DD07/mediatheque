@@ -10,7 +10,7 @@ import { useAuthStore, type User } from "@/features/auth";
 export function renderApp(url: string, { user }: { user?: User } = {}) {
   if (user) useAuthStore.setState({ user });
   const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } }, // une erreur doit s'afficher tout de suite
+    defaultOptions: { queries: { retry: false } },
   });
   const router = createMemoryRouter(createRoutes(queryClient), { initialEntries: [url] });
   render(<App queryClient={queryClient} router={router} />);

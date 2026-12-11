@@ -6,8 +6,6 @@ type FieldProps = ComponentProps<"input"> & {
   error?: string | undefined;
 };
 
-// Le label est relié au champ (clic sur le label = focus), et le message d'erreur est lu
-// par les lecteurs d'écran grâce à aria-describedby.
 export function Field({ label, error, className, ...inputProps }: FieldProps) {
   const id = useId();
   const errorId = `${id}-error`;

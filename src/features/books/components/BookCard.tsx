@@ -13,7 +13,6 @@ export function BookCard({ book }: { book: Book }) {
   const queryClient = useQueryClient();
   const location = useLocation();
 
-  // Précharger dès l'intention (survol ou focus clavier) : la fiche est souvent prête avant le clic.
   function prefetch() {
     void queryClient.prefetchQuery(bookQueries.detail(book.id));
   }

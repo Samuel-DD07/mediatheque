@@ -1,7 +1,6 @@
 import { copyFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-// Le serveur relit db.json à chaque requête : copier la graine suffit à remettre la base à zéro.
 const resetDb = () => copyFileSync("db.seed.json", "db.json");
 
 test.beforeEach(resetDb);

@@ -1,6 +1,5 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Créés une seule fois : construire un formateur Intl coûte cher.
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", {
   day: "numeric",
   month: "long",
@@ -16,7 +15,7 @@ export function formatDate(isoDate: string): string {
 
 /** Nombre de jours entre aujourd'hui (date locale) et isoDate : négatif si la date est passée. */
 export function daysUntil(isoDate: string, today: Date = new Date()): number {
-  const target = new Date(isoDate).getTime(); // "2026-12-09" est lu à minuit UTC
+  const target = new Date(isoDate).getTime();
   const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((target - start) / DAY_MS);
 }

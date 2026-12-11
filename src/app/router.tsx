@@ -8,7 +8,6 @@ import { Spinner } from "@/shared/ui/Spinner";
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
-// Le module de l'administration n'est téléchargé qu'au premier rendu de cette route.
 const AdminPage = lazy(loadAdminPage);
 
 export function createRoutes(queryClient: QueryClient): RouteObject[] {
@@ -16,12 +15,10 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
     {
       path: "/",
       element: <RootLayout />,
-      errorElement: <RouteError />, // dernier filet : une erreur dans le layout lui-même
+      errorElement: <RouteError />,
       children: [
         {
-          // Route sans path : ses erreurs s'affichent dans l'<Outlet /> du layout, sous l'en-tête.
           errorElement: <RouteError />,
-          // Au premier chargement d'une fiche, avant que son loader ait fini.
           hydrateFallbackElement: <Spinner />,
           children: [
             { index: true, element: <Navigate to="/catalogue" replace /> },
@@ -48,7 +45,7 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
             },
             {
               path: "*",
-              element: null, // jamais affiché : le loader lève toujours la 404
+              element: null,
               loader: () => {
                 throw data("Cette adresse ne mène nulle part.", { status: 404 });
               },

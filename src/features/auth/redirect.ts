@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-// redirect vient de l'URL : on n'accepte qu'un chemin interne. "//site.com" et "/\site.com"
-// sont lus par le navigateur comme une autre origine : refusés aussi.
 const RedirectSchema = z
   .string()
   .refine((path) => path.startsWith("/") && !path.startsWith("//") && !path.startsWith("/\\"))

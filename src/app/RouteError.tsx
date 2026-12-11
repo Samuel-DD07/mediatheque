@@ -22,7 +22,6 @@ export function RouteError() {
   const error = useRouteError();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
 
-  // Une seule fois par erreur ; une 404 n'est pas un bug, on ne la signale pas.
   useEffect(() => {
     if (!notFound) reportError(error);
   }, [error, notFound]);

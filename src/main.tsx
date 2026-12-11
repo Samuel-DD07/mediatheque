@@ -10,7 +10,6 @@ if (!rootElement) {
   throw new Error("Élément #root introuvable dans index.html");
 }
 
-// Mode « API simulée » (npm run dev:mock) : MSW répond à la place du serveur, en développement seulement.
 async function enableMocking() {
   if (import.meta.env.DEV && import.meta.env.VITE_MOCK === "true") {
     const { worker } = await import("@/test/browser");
@@ -20,7 +19,6 @@ async function enableMocking() {
 
 await enableMocking();
 
-// Créés une seule fois, hors de tout composant.
 const router = createAppRouter(queryClient);
 
 createRoot(rootElement).render(

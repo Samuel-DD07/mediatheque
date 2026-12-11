@@ -43,7 +43,6 @@ test("une fiche inexistante affiche la page 404", async () => {
 
 test("la recherche par titre n'interroge le serveur qu'une fois la frappe finie", async () => {
   const urls: string[] = [];
-  // Un handler qui ne renvoie rien laisse passer la requête au handler suivant : il ne fait que compter.
   server.use(
     http.get("*/api/books", ({ request }) => {
       urls.push(new URL(request.url).search);
@@ -54,7 +53,6 @@ test("la recherche par titre n'interroge le serveur qu'une fois la frappe finie"
   await user.type(screen.getByLabelText("Titre"), "fond");
   expect(await screen.findByText("1 livre")).toBeInTheDocument();
   expect(router.state.location.search).toBe("?q=fond");
-  // Sans attente, chaque lettre lançait une requête : 5 au lieu de 2.
   expect(urls).toHaveLength(2);
 });
 
