@@ -25,3 +25,5 @@ dist-ssr
 db.json
 test-results/
 playwright-report/
+
+.env

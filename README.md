@@ -10,6 +10,7 @@ Node.js >= 22.22 (24 conseillé).
 
 ```bash
 npm install
+cp .env.example .env   # variables de Vite (URL de l'API, taille des pages)
 npm run api        # API sur http://localhost:3001
 npm run dev        # application sur http://localhost:5173
 npm run dev:mock   # idem, mais l'API est simulée dans le navigateur (MSW)
