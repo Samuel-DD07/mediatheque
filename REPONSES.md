@@ -350,7 +350,7 @@ Choix et écarts :
   - Tests d'intégration (vraies routes, vrai routeur et vrai React Query, avec un réseau simulé par MSW et un DOM simulé par jsdom) : CatalogPage, LoginPage, AdminPage et LoansPage.
   - Ce qui reste pour Playwright : le vrai json-server et la vraie base de données ; un vrai navigateur, donc le CSS, le mode sombre, la mise en page et le portail de la modale à l'écran ; le chargement différé de la page d'administration dans le build ; le rechargement au retour sur l'onglet ; le `localStorage` après un rechargement complet de la page ; le clavier de bout en bout.
 
-## Étape 15 : Bonus (B1 et B5)
+## Étape 15 : Bonus
 
 Validation (observé avec Vitest) : 29 tests passent ; typecheck, lint (0 avertissement) et build sont verts. Les pistes B2, B3, B4, B6 et B7 ne sont pas faites : B3 et B4 demandent d'installer de nouveaux paquets.
 
@@ -368,3 +368,29 @@ Validation (observé avec Vitest) : 29 tests passent ; typecheck, lint (0 averti
   - `new Intl.PluralRules("fr").select(0)` vaut `"one"` : en français, on écrit « 0 livre », au singulier ;
   - en anglais, `select(0)` vaut `"other"` : on écrit « 0 books » ;
   - le français a aussi la catégorie `"many"` pour 1 000 000 (« 1 000 000 de livres »). `plural` prend alors la forme plurielle, sauf si on lui en donne une autre. 1,5 est `"one"` en français, mais `"other"` en anglais.
+
+### B2 : liste infinie (« Nouveautés »)
+
+- Route `/nouveautes` et lien dans la barre de navigation. `NewBooksPage` utilise `useInfiniteQuery` avec `bookQueries.newBooks()` : paquets de 8 livres, triés par année décroissante (`_sort=-year`), avec la pagination de json-server (`_page`, `_per_page`). La page suivante existe tant que `pageParam < pages`.
+- Le bouton « Charger plus » est désactivé pendant le chargement et disparaît à la dernière page.
+- Fichiers : `features/books/routes/NewBooksPage.tsx` (+ test), `api/books.ts`, `api/queries.ts`, `app/router.tsx`, `app/RootLayout.tsx`, `test/handlers.ts` (`addBooks`).
+
+### B3 : test de bout en bout (Playwright)
+
+- `playwright.config.ts` (`testDir: "e2e"`, `baseURL` 5173, réutilise l'API et Vite s'ils tournent déjà) et `e2e/emprunt.spec.ts` : connexion de Tom, emprunt de « Fondation », vérification dans « Mes emprunts », retour. La base est remise à la graine avant chaque test et à la fin. Commande : `npm run e2e`.
+- Vitest ignore `e2e/` (`test.exclude`) ; `tsconfig.node.json` couvre la config et le dossier e2e.
+
+### B4 : notifications (sonner)
+
+- Composant shadcn `shared/ui/sonner.tsx`, adapté : le thème est reçu en prop, car `shared/` ne dépend pas de la feature `theme` (et `next-themes` n'est pas utilisé). `<Toaster theme={theme} />` est monté une fois dans `App`, avec le thème du store.
+- Les toasts de succès et d'erreur sont dans les mutations (`useBorrowBook`, `useReturnBook`, `useCreateBook`). Pour un ISBN déjà pris, seule l'erreur du champ s'affiche.
+
+### B6 : monitoring des erreurs
+
+- `server.mjs` : `POST /errors` journalise dans la console, garde les 100 derniers rapports en mémoire et répond 201.
+- `app/RouteError.tsx` affiche l'erreur comme avant et l'envoie une seule fois dans un `useEffect` (`message`, `stack`, `url`, `date`). Les 404 ne sont pas signalées et les échecs d'envoi sont ignorés.
+
+### B7 : MSW dans le navigateur
+
+- `npx msw init public --save` (`public/mockServiceWorker.js`). `src/test/browser.ts` fait `setupWorker(...handlers)` avec les handlers des tests (catalogue, fiche, emprunt, login, erreurs).
+- `main.tsx` le charge en import dynamique si `import.meta.env.DEV && VITE_MOCK === "true"`, avant le rendu. Commande : `npm run dev:mock`. `VITE_MOCK` est déclaré dans `env.d.ts`.

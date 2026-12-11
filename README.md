@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# Médiathèque
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web de gestion d'une médiathèque : catalogue (recherche, filtres, pagination, nouveautés en liste infinie), fiche d'un livre, emprunts et retours, administration du catalogue. React, TypeScript, Vite, TanStack Query, React Router, Zustand et shadcn/ui ; l'API est un json-server (`server.mjs`).
 
-Currently, two official plugins are available:
+## Prérequis
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Node.js >= 22.22 (24 conseillé).
 
-## React Compiler
+## Commandes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run api        # API sur http://localhost:3001
+npm run dev        # application sur http://localhost:5173
+npm run dev:mock   # idem, mais l'API est simulée dans le navigateur (MSW)
+npm run test:run   # tests unitaires et d'intégration (Vitest + MSW)
+npm run e2e        # test de bout en bout (Playwright ; npx playwright install chromium la première fois)
+npm run db:reset   # remet db.json dans son état de départ
+npm run build      # typecheck puis build de production
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Autres commandes : `npm run typecheck`, `npm run lint`.
+
+## Organisation
+
+`src/app` (routeur, layout), `src/features/{books,loans,auth,theme}` (chacune expose un `index.ts`) et `src/shared` (code commun). Les règles d'import sont vérifiées par `npm run lint`.
