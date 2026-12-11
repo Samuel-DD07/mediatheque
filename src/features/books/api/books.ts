@@ -24,6 +24,17 @@ export function fetchBooks({ q, genre, sort, page }: CatalogSearch): Promise<Boo
   return http(`/books?${params}`, BookPageSchema);
 }
 
+/** Les nouveautés par paquets de 8, les plus récentes (année décroissante) d'abord. */
+export const NEW_BOOKS_PAGE_SIZE = 8;
+export function fetchNewBooks(page: number): Promise<BookPage> {
+  const params = new URLSearchParams({
+    _page: String(page),
+    _per_page: String(NEW_BOOKS_PAGE_SIZE),
+    _sort: "-year",
+  });
+  return http(`/books?${params}`, BookPageSchema);
+}
+
 export function fetchBook(id: string): Promise<Book> {
   return http(`/books/${encodeURIComponent(id)}`, BookSchema);
 }

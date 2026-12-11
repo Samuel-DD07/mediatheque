@@ -30,6 +30,9 @@ export function RootLayout() {
           <NavLink to="/catalogue" className={linkClass}>
             Catalogue
           </NavLink>
+          <NavLink to="/nouveautes" className={linkClass}>
+            Nouveautés
+          </NavLink>
           {user && (
             <span className="flex items-center gap-1.5">
               <NavLink to="/emprunts" className={linkClass}>

@@ -3,6 +3,7 @@ export { bookQueries } from "./api/queries";
 export type { Book } from "./api/schemas";
 export { GenreBadge } from "./components/GenreBadge";
 export { BookPage } from "./routes/BookPage";
+export { NewBooksPage } from "./routes/NewBooksPage";
 export { CatalogPage } from "./routes/CatalogPage";
 export { bookLoader } from "./routes/book-loader";
 export { useReturnBook } from "./api/mutations";

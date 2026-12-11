@@ -2,7 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, data, Navigate, type RouteObject } from "react-router";
 import { LoginPage, RequireAuth } from "@/features/auth";
-import { BookPage, bookLoader, CatalogPage, loadAdminPage } from "@/features/books";
+import { BookPage, bookLoader, CatalogPage, loadAdminPage, NewBooksPage } from "@/features/books";
 import { LoansPage } from "@/features/loans";
 import { Spinner } from "@/shared/ui/Spinner";
 import { RootLayout } from "./RootLayout";
@@ -26,6 +26,7 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
           children: [
             { index: true, element: <Navigate to="/catalogue" replace /> },
             { path: "catalogue", element: <CatalogPage /> },
+            { path: "nouveautes", element: <NewBooksPage /> },
             { path: "catalogue/:bookId", element: <BookPage />, loader: bookLoader(queryClient) },
             { path: "login", element: <LoginPage /> },
             {
