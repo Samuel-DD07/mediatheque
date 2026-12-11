@@ -27,6 +27,28 @@ export function resetBooks() {
   nextId = 100;
 }
 
+// ISBN-13 valide (clé de contrôle comprise) à partir de 12 chiffres.
+function isbn13(prefix: string): string {
+  const sum = [...prefix].reduce((total, digit, i) => total + Number(digit) * (i % 2 === 0 ? 1 : 3), 0);
+  return prefix + String((10 - (sum % 10)) % 10);
+}
+
+/** Ajoute `count` livres récents (« Nouveauté 1 »…) pour tester la pagination. */
+export function addBooks(count: number) {
+  for (let i = 1; i <= count; i++) {
+    books.push({
+      id: String(nextId++),
+      isbn: isbn13(`978000000${String(i).padStart(3, "0")}`),
+      title: `Nouveauté ${i}`,
+      author: "Auteur",
+      genre: "roman",
+      year: 2000 + i,
+      borrowedBy: null,
+      dueDate: null,
+    });
+  }
+}
+
 const LOAN_LIMIT = 3;
 
 export const handlers = [
@@ -83,6 +105,8 @@ export const handlers = [
     Object.assign(book, changes);
     return HttpResponse.json(book);
   }),
+
+  http.post("*/api/errors", () => HttpResponse.json({ ok: true }, { status: 201 })),
 
   http.post("*/api/login", async ({ request }) => {
     const { email, password } = (await request.json()) as { email: string; password: string };
