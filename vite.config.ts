@@ -21,6 +21,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
+    exclude: ["e2e/**", "node_modules/**"], // les tests e2e sont lancés par Playwright
     env: { TZ: "Europe/Paris" }, // mêmes dates sur tous les postes
   },
 });
