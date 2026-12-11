@@ -11,6 +11,7 @@
 //   POST  /books       -> 409 { error: "isbn_taken" } si l'ISBN existe déjà
 //   PATCH /books/:id   -> 409 { error: "already_borrowed" } si le livre est déjà emprunté
 //                      -> 409 { error: "loan_limit" } au-delà de 3 emprunts par lecteur
+//   POST  /errors      { message, stack, url, date } -> 201 : rapport d'erreur du client (log + mémoire)
 // Tout le reste (GET, filtres, pagination, DELETE…) est le comportement de json-server.
 
 import { createServer } from "node:http";
@@ -51,6 +52,9 @@ async function readBody(req) {
   }
 }
 
+// Rapports d'erreurs envoyés par le client : gardés en mémoire seulement (les 100 derniers).
+const errorReports = [];
+
 const publicUser = ({ password: _password, ...user }) => user;
 
 async function handle(req, res) {
@@ -65,6 +69,16 @@ async function handle(req, res) {
     return user
       ? send(res, 200, publicUser(user))
       : send(res, 401, { error: "invalid_credentials" });
+  }
+
+  if (req.method === "POST" && path === "/errors") {
+    const body = await readBody(req);
+    if (!body) return send(res, 400, { error: "invalid_body" });
+    const report = { ...body, receivedAt: new Date().toISOString() };
+    errorReports.push(report);
+    if (errorReports.length > 100) errorReports.shift();
+    console.error(`[erreur client] ${report.message} (${report.url})`);
+    return send(res, 201, { ok: true });
   }
 
   if (path === "/users" || path.startsWith("/users/")) {

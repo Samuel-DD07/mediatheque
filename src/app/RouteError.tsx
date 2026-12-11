@@ -1,8 +1,31 @@
+import { useEffect } from "react";
 import { isRouteErrorResponse, Link, useRouteError } from "react-router";
+import { z } from "zod";
+import { http } from "@/shared/api/http";
 import { ErrorView } from "@/shared/ui/ErrorView";
+
+/** Signale l'erreur au serveur (monitoring). Les échecs d'envoi sont ignorés. */
+function reportError(error: unknown) {
+  const isError = error instanceof Error;
+  void http("/errors", z.unknown(), {
+    method: "POST",
+    body: JSON.stringify({
+      message: isError ? error.message : String(error),
+      stack: isError ? error.stack : undefined,
+      url: location.href,
+      date: new Date().toISOString(),
+    }),
+  }).catch(() => {});
+}
 
 export function RouteError() {
   const error = useRouteError();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+
+  // Une seule fois par erreur ; une 404 n'est pas un bug, on ne la signale pas.
+  useEffect(() => {
+    if (!notFound) reportError(error);
+  }, [error, notFound]);
 
   if (isRouteErrorResponse(error) && error.status === 404) {
     return (
