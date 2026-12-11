@@ -6,7 +6,7 @@ import { renderApp } from "@/test/render-app";
 import { server } from "@/test/server";
 
 const loanTitles = () =>
-  within(screen.getByRole("list")).getAllByRole("link").map((link) => link.textContent);
+  within(within(screen.getByRole("main")).getByRole("list")).getAllByRole("link").map((link) => link.textContent);
 
 test("le retour est optimiste : le livre part avant la réponse du serveur", async () => {
   server.use(http.patch("*/api/books/:id", () => delay("infinite"))); // le serveur ne répond jamais
